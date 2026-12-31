@@ -1,0 +1,259 @@
+{
+  "started": "2026-12-31T17:15:19+00:00",
+  "commit": "7180b90de1e44ba9bfab43dc4d18e543d5c1c8a3",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "python": "3.12.1",
+  "packages": {
+    "torch": "2.16.0",
+    "adversarial-robustness-toolbox": "1.20.1",
+    "opacus": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.6.0"
+  },
+  "experiments": {
+    "evasion": {
+      "summary": {
+        "clean_acc_undefended": {
+          "mean": 0.9744444444444443,
+          "min": 0.9648148148148148,
+          "max": 0.9796296296296296
+        },
+        "clean_acc_defended": {
+          "mean": 0.9862962962962962,
+          "min": 0.9851851851851852,
+          "max": 0.987037037037037
+        },
+        "attacked_acc_undefended": {
+          "mean": 0.11555555555555556,
+          "min": 0.06111111111111111,
+          "max": 0.16296296296296298
+        },
+        "attacked_acc_defended": {
+          "mean": 0.765925925925926,
+          "min": 0.75,
+          "max": 0.7870370370370371
+        },
+        "attacked_acc_defended_unlimited": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "clean_acc_undefended": 0.9796296296296296,
+          "clean_acc_defended": 0.987037037037037,
+          "attacked_acc_undefended": 0.1111111111111111,
+          "attacked_acc_defended": 0.7592592592592593,
+          "attacked_acc_defended_unlimited": 0.0
+        },
+        {
+          "clean_acc_undefended": 0.9740740740740741,
+          "clean_acc_defended": 0.9851851851851852,
+          "attacked_acc_undefended": 0.1037037037037037,
+          "attacked_acc_defended": 0.7870370370370371,
+          "attacked_acc_defended_unlimited": 0.0
+        },
+        {
+          "clean_acc_undefended": 0.9796296296296296,
+          "clean_acc_defended": 0.9851851851851852,
+          "attacked_acc_undefended": 0.16296296296296298,
+          "attacked_acc_defended": 0.774074074074074,
+          "attacked_acc_defended_unlimited": 0.0
+        },
+        {
+          "clean_acc_undefended": 0.9740740740740741,
+          "clean_acc_defended": 0.987037037037037,
+          "attacked_acc_undefended": 0.06111111111111111,
+          "attacked_acc_defended": 0.75,
+          "attacked_acc_defended_unlimited": 0.0
+        },
+        {
+          "clean_acc_undefended": 0.9648148148148148,
+          "clean_acc_defended": 0.987037037037037,
+          "attacked_acc_undefended": 0.1388888888888889,
+          "attacked_acc_defended": 0.7592592592592593,
+          "attacked_acc_defended_unlimited": 0.0
+        }
+      ]
+    },
+    "poisoning": {
+      "summary": {
+        "backdoor_rate_never_poisoned": {
+          "mean": 0.002469135802469136,
+          "min": 0.0,
+          "max": 0.00411522633744856
+        },
+        "backdoor_rate_undefended": {
+          "mean": 0.9588477366255145,
+          "min": 0.9279835390946503,
+          "max": 0.9917695473251029
+        },
+        "backdoor_rate_defended": {
+          "mean": 0.5831275720164608,
+          "min": 0.01646090534979424,
+          "max": 0.8024691358024691
+        },
+        "clean_acc_undefended": {
+          "mean": 0.968888888888889,
+          "min": 0.9611111111111111,
+          "max": 0.9740740740740741
+        },
+        "clean_acc_defended": {
+          "mean": 0.9403703703703703,
+          "min": 0.9314814814814815,
+          "max": 0.9574074074074074
+        },
+        "poison_caught": {
+          "mean": 0.59,
+          "min": 0.35,
+          "max": 0.9833333333333333
+        },
+        "good_rows_discarded": {
+          "mean": 0.10326173428798727,
+          "min": 0.09228321400159109,
+          "max": 0.12410501193317422
+        }
+      },
+      "per_seed": [
+        {
+          "backdoor_rate_never_poisoned": 0.0,
+          "backdoor_rate_undefended": 0.9917695473251029,
+          "backdoor_rate_defended": 0.01646090534979424,
+          "clean_acc_undefended": 0.9722222222222222,
+          "clean_acc_defended": 0.9351851851851852,
+          "poison_caught": 0.9833333333333333,
+          "good_rows_discarded": 0.09228321400159109
+        },
+        {
+          "backdoor_rate_never_poisoned": 0.00411522633744856,
+          "backdoor_rate_undefended": 0.9279835390946503,
+          "backdoor_rate_defended": 0.8024691358024691,
+          "clean_acc_undefended": 0.9685185185185186,
+          "clean_acc_defended": 0.9425925925925925,
+          "poison_caught": 0.35,
+          "good_rows_discarded": 0.12410501193317422
+        },
+        {
+          "backdoor_rate_never_poisoned": 0.00205761316872428,
+          "backdoor_rate_undefended": 0.9547325102880658,
+          "backdoor_rate_defended": 0.7551440329218106,
+          "clean_acc_undefended": 0.9611111111111111,
+          "clean_acc_defended": 0.9351851851851852,
+          "poison_caught": 0.48333333333333334,
+          "good_rows_discarded": 0.11296738265712013
+        },
+        {
+          "backdoor_rate_never_poisoned": 0.00411522633744856,
+          "backdoor_rate_undefended": 0.9403292181069959,
+          "backdoor_rate_defended": 0.6440329218106996,
+          "clean_acc_undefended": 0.9740740740740741,
+          "clean_acc_defended": 0.9574074074074074,
+          "poison_caught": 0.6333333333333333,
+          "good_rows_discarded": 0.09228321400159109
+        },
+        {
+          "backdoor_rate_never_poisoned": 0.00205761316872428,
+          "backdoor_rate_undefended": 0.9794238683127572,
+          "backdoor_rate_defended": 0.6975308641975309,
+          "clean_acc_undefended": 0.9685185185185186,
+          "clean_acc_defended": 0.9314814814814815,
+          "poison_caught": 0.5,
+          "good_rows_discarded": 0.09466984884645982
+        }
+      ]
+    },
+    "inference": {
+      "summary": {
+        "attack_auc_undefended": {
+          "mean": 0.7312036474164134,
+          "min": 0.7013677811550153,
+          "max": 0.7810486322188449
+        },
+        "attack_auc_defended": {
+          "mean": 0.49242451874366766,
+          "min": 0.4725633232016211,
+          "max": 0.5105116514690983
+        },
+        "attack_acc_undefended": {
+          "mean": 0.6788125633232016,
+          "min": 0.6452228976697061,
+          "max": 0.7121377912867275
+        },
+        "attack_acc_defended": {
+          "mean": 0.4992553191489362,
+          "min": 0.477629179331307,
+          "max": 0.5261094224924012
+        },
+        "clean_acc_undefended": {
+          "mean": 0.8366666666666667,
+          "min": 0.8240740740740741,
+          "max": 0.8518518518518519
+        },
+        "clean_acc_defended": {
+          "mean": 0.792962962962963,
+          "min": 0.7759259259259259,
+          "max": 0.8092592592592592
+        },
+        "epsilon_spent": {
+          "mean": 7.9977321701056825,
+          "min": 7.9977321701056825,
+          "max": 7.9977321701056825
+        }
+      },
+      "per_seed": [
+        {
+          "attack_auc_undefended": 0.7317983789260385,
+          "attack_auc_defended": 0.4908915906788247,
+          "attack_acc_undefended": 0.6785106382978723,
+          "attack_acc_defended": 0.517725430597771,
+          "clean_acc_undefended": 0.8388888888888889,
+          "clean_acc_defended": 0.8074074074074075,
+          "epsilon_spent": 7.9977321701056825
+        },
+        {
+          "attack_auc_undefended": 0.7243110435663627,
+          "attack_auc_defended": 0.4817983789260385,
+          "attack_acc_undefended": 0.690516717325228,
+          "attack_acc_defended": 0.48238601823708205,
+          "clean_acc_undefended": 0.8240740740740741,
+          "clean_acc_defended": 0.7759259259259259,
+          "epsilon_spent": 7.9977321701056825
+        },
+        {
+          "attack_auc_undefended": 0.7810486322188449,
+          "attack_auc_defended": 0.4725633232016211,
+          "attack_acc_undefended": 0.7121377912867275,
+          "attack_acc_defended": 0.477629179331307,
+          "clean_acc_undefended": 0.8388888888888889,
+          "clean_acc_defended": 0.7944444444444444,
+          "epsilon_spent": 7.9977321701056825
+        },
+        {
+          "attack_auc_undefended": 0.7174924012158055,
+          "attack_auc_defended": 0.5063576494427557,
+          "attack_acc_undefended": 0.6676747720364742,
+          "attack_acc_defended": 0.5261094224924012,
+          "clean_acc_undefended": 0.8518518518518519,
+          "clean_acc_defended": 0.7777777777777778,
+          "epsilon_spent": 7.9977321701056825
+        },
+        {
+          "attack_auc_undefended": 0.7013677811550153,
+          "attack_auc_defended": 0.5105116514690983,
+          "attack_acc_undefended": 0.6452228976697061,
+          "attack_acc_defended": 0.4924265450861196,
+          "clean_acc_undefended": 0.8296296296296296,
+          "clean_acc_defended": 0.8092592592592592,
+          "epsilon_spent": 7.9977321701056825
+        }
+      ]
+    }
+  }
+}
