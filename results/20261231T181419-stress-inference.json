@@ -1,0 +1,166 @@
+{
+  "started": "2026-12-31T18:14:19+00:00",
+  "commit": "488444e4f0b02f3e55b94445d819c24b7f9eac35",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "device": "cuda",
+  "python": "3.12.1",
+  "packages": {
+    "torch": "2.16.0+cu132",
+    "adversarial-robustness-toolbox": "1.20.1",
+    "opacus": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.6.0",
+    "foolbox": "3.3.4"
+  },
+  "experiments": {
+    "stress-inference": {
+      "summary": {
+        "lira_auc_undefended": {
+          "mean": 0.8157877335789521,
+          "min": 0.8082038217483589,
+          "max": 0.8233709125334934
+        },
+        "lira_tpr_at_1pct_fpr_undefended": {
+          "mean": 0.23100694444444445,
+          "min": 0.22122395833333333,
+          "max": 0.23697916666666666
+        },
+        "loss_auc_undefended": {
+          "mean": 0.6906176346989022,
+          "min": 0.6871486858520817,
+          "max": 0.6972842018595811
+        },
+        "label_only_auc_undefended": {
+          "mean": 0.6618805095763571,
+          "min": 0.654337899543379,
+          "max": 0.6682205455669711
+        },
+        "clean_acc_undefended": {
+          "mean": 0.8220871913580247,
+          "min": 0.7997395833333333,
+          "max": 0.83515625
+        },
+        "lira_auc_early_stop": {
+          "mean": 0.6010166444202657,
+          "min": 0.5999527307333286,
+          "max": 0.6029887302656092
+        },
+        "lira_tpr_at_1pct_fpr_early_stop": {
+          "mean": 0.03416666666666667,
+          "min": 0.0328125,
+          "max": 0.0353125
+        },
+        "loss_auc_early_stop": {
+          "mean": 0.5319120284076796,
+          "min": 0.5310185829290335,
+          "max": 0.5326169465799007
+        },
+        "label_only_auc_early_stop": {
+          "mean": 0.5139684210109081,
+          "min": 0.5122962447678843,
+          "max": 0.5150984589041095
+        },
+        "clean_acc_early_stop": {
+          "mean": 0.9149594907407407,
+          "min": 0.9079282407407407,
+          "max": 0.9211226851851851
+        },
+        "lira_auc_dp": {
+          "mean": 0.5320783322284452,
+          "min": 0.5307052926615614,
+          "max": 0.5335475738540874
+        },
+        "lira_tpr_at_1pct_fpr_dp": {
+          "mean": 0.012734375000000001,
+          "min": 0.01109375,
+          "max": 0.013776041666666667
+        },
+        "loss_auc_dp": {
+          "mean": 0.5227598093085416,
+          "min": 0.5215728793828878,
+          "max": 0.5237243416997637
+        },
+        "label_only_auc_dp": {
+          "mean": 0.5139156043886351,
+          "min": 0.5133512295471842,
+          "max": 0.5149018978310502
+        },
+        "clean_acc_dp": {
+          "mean": 0.770775462962963,
+          "min": 0.7598090277777778,
+          "max": 0.7772280092592593
+        }
+      },
+      "per_seed": [
+        {
+          "lira_auc_undefended": 0.8157884664550039,
+          "lira_tpr_at_1pct_fpr_undefended": 0.23481770833333335,
+          "loss_auc_undefended": 0.687420016385044,
+          "label_only_auc_undefended": 0.6630830836187215,
+          "clean_acc_undefended": 0.8313657407407408,
+          "lira_auc_early_stop": 0.6001084722618595,
+          "lira_tpr_at_1pct_fpr_early_stop": 0.034375,
+          "loss_auc_early_stop": 0.5310185829290335,
+          "label_only_auc_early_stop": 0.5122962447678843,
+          "clean_acc_early_stop": 0.9158275462962963,
+          "lira_auc_dp": 0.5335475738540874,
+          "lira_tpr_at_1pct_fpr_dp": 0.013333333333333334,
+          "loss_auc_dp": 0.5229822068429731,
+          "label_only_auc_dp": 0.5149018978310502,
+          "clean_acc_dp": 0.7598090277777778
+        },
+        {
+          "lira_auc_undefended": 0.8082038217483589,
+          "lira_tpr_at_1pct_fpr_undefended": 0.22122395833333333,
+          "loss_auc_undefended": 0.6871486858520817,
+          "label_only_auc_undefended": 0.654337899543379,
+          "clean_acc_undefended": 0.83515625,
+          "lira_auc_early_stop": 0.5999527307333286,
+          "lira_tpr_at_1pct_fpr_early_stop": 0.0353125,
+          "loss_auc_early_stop": 0.5321005557141045,
+          "label_only_auc_early_stop": 0.5150984589041095,
+          "clean_acc_early_stop": 0.9211226851851851,
+          "lira_auc_dp": 0.5307052926615614,
+          "lira_tpr_at_1pct_fpr_dp": 0.013776041666666667,
+          "loss_auc_dp": 0.5215728793828878,
+          "label_only_auc_dp": 0.5134936857876713,
+          "clean_acc_dp": 0.7772280092592593
+        },
+        {
+          "lira_auc_undefended": 0.8233709125334934,
+          "lira_tpr_at_1pct_fpr_undefended": 0.23697916666666666,
+          "loss_auc_undefended": 0.6972842018595811,
+          "label_only_auc_undefended": 0.6682205455669711,
+          "clean_acc_undefended": 0.7997395833333333,
+          "lira_auc_early_stop": 0.6029887302656092,
+          "lira_tpr_at_1pct_fpr_early_stop": 0.0328125,
+          "loss_auc_early_stop": 0.5326169465799007,
+          "label_only_auc_early_stop": 0.5145105593607305,
+          "clean_acc_early_stop": 0.9079282407407407,
+          "lira_auc_dp": 0.531982130169687,
+          "lira_tpr_at_1pct_fpr_dp": 0.01109375,
+          "loss_auc_dp": 0.5237243416997637,
+          "label_only_auc_dp": 0.5133512295471842,
+          "clean_acc_dp": 0.7752893518518519
+        }
+      ]
+    }
+  },
+  "gpu": {
+    "max_c": 72,
+    "resume_c": 60,
+    "soft_c": 66,
+    "peak_c": 67,
+    "pauses": 0,
+    "paused_s": 0.0,
+    "eased": 12,
+    "eased_s": 24.0,
+    "settled_s": 0.0,
+    "settle_c": 60,
+    "available": true
+  }
+}

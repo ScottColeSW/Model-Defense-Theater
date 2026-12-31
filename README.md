@@ -2,9 +2,11 @@
 
 Three classic attacks on a machine learning model, each tested against a defense. Built with PyTorch and IBM's [Adversarial Robustness Toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox) (ART).
 
+**[Read the findings report](FINDINGS.md)** for what was found, how serious it is and what to do about it.
+
 Every defense gets two scores: how much of the attack it stops, and what it costs in normal accuracy. This is the model-level companion to [Agent Defense Theater](https://github.com/ScottColeSW/Agent-Defense-Theater), which asks the same question about AI agents.
 
-## Results
+## Round one results
 
 Means over five seeds, with the lowest and highest seed in parentheses. The [predictions](PREDICTIONS.md) were committed before this run.
 
@@ -22,6 +24,18 @@ What to take from it:
 
 Against the predictions: every verdict landed as predicted. One size was off: the privacy cost was predicted at 0.05 to 0.10 and came in at 0.044.
 
+## Round two: do the verdicts survive a stronger attacker?
+
+| Defense | New pressure | Outcome |
+| --- | --- | --- |
+| Adversarial training | Six attacks, two toolkits (ART and Foolbox), one of them black-box | **Held**: 76% accuracy in the worst case |
+| Activation clustering | Ten seeds, three amounts of poison | **Failed** at all three |
+| Neighbor label check (new) | Same | Held at 20 poisoned rows (3%), **failed** at 60 and 120 (42%, 90%) |
+| DP-SGD | LiRA, using 64 comparison models | **Held**: AUC 0.53 against 0.82 undefended |
+| Early stopping (new) | Same | Missed the bar at 0.60, but raised accuracy from 82% to 92% |
+
+Every round-two verdict landed as predicted.
+
 ## Run it
 
 ```
@@ -31,9 +45,10 @@ pip install -e ".[test]"
 python -m pytest              # about 25 seconds
 python -m mdt all             # about 7 minutes on a CPU
 python -m mdt poisoning       # or one at a time: evasion, poisoning, inference
+python -m mdt stress          # round two, about 20 minutes on a GPU
 ```
 
-No GPU and no dataset download. The data is the set of 1,797 small handwritten digits that ships with scikit-learn. Add `--save` to write a result file; it refuses unless the git tree is clean, so each result names the exact code behind it.
+No GPU needed for round one, and no dataset download. Set `MDT_DEVICE=cuda` to use an NVIDIA GPU (install a CUDA build of PyTorch first); runs pause above 72 C. The data is the set of 1,797 small handwritten digits that ships with scikit-learn. Add `--save` to write a result file; it refuses unless the git tree is clean, so each result names the exact code behind it.
 
 Exact package versions are recorded in each file under `results/`.
 
@@ -52,15 +67,21 @@ Exact package versions are recorded in each file under `results/`.
 - The settings were chosen on development seeds 100 to 103, so the predictions were informed ones.
 - The inference model is leaky on purpose: 20% of its training labels are randomized, because the digits are too easy to memorize otherwise. A typical model would leak less.
 - The adversarially trained model trained for more epochs (60 against 30), so its slightly higher normal accuracy should not be credited to the defense.
-- One attack per defense, by one author. A stronger or adaptive attacker could do better.
+- Standard attacks, chosen by one author. An independent attacker could do better.
 
-## Problems found in ART
+## Problems found in the tools
 
-In ART 1.20.1, `ActivationDefence` had three problems that affected this work, so the poisoning defense uses ART's clustering with its own size rule (ART's default threshold, 35%). Upstream status was checked on 2026-12-31.
+Checked on 2026-12-31 against the current releases and development branches.
 
-1. `cluster_analysis="relative-size"` crashes with current NumPy. Fixed on ART's main branch, not yet released.
-2. For a PyTorch `Sequential` model it reads the output layer, not the last hidden layer. Reported as [issue 1810](https://github.com/Trusted-AI/adversarial-robustness-toolbox/issues/1810), now closed, but main still selects the layer the same way.
-3. `cluster_analysis="silhouette-scores"` lists the suspicious cluster as the clean one too, so the rows in the other cluster never get a verdict and keep whatever was in memory. Still on main. A search found no existing report.
+**ART, `ActivationDefence`.** The poisoning defense uses ART's clustering with its own size rule (ART's default threshold, 35%) because of these:
+
+1. `cluster_analysis="silhouette-scores"` lists the suspicious cluster as the clean one too, so good rows never get a verdict and keep whatever was in memory. With 10 obvious poison rows among 100, it discarded all 90 good ones. A user saw the symptom in 2019 ([issue 186](https://github.com/Trusted-AI/adversarial-robustness-toolbox/issues/186)); it was closed without a posted cause. The faulty line is in every release checked, from 0.10.0 to 1.20.1, and in the 1.21.0 branch.
+2. `cluster_analysis="relative-size"` crashes with current NumPy. Fixed on ART's main branch, not yet released.
+3. For a PyTorch `Sequential` model it reads the output layer, not the last hidden layer. Reported as [issue 1810](https://github.com/Trusted-AI/adversarial-robustness-toolbox/issues/1810) and closed; the code still selects the layer the same way.
+
+**Opacus 1.6.0.** Per-record gradients for `Conv2d` are wrong, sometimes all zero, when images are in PyTorch's `channels_last` memory layout. There is no warning. In ghost clipping mode, one record's influence went over the limit by up to about 2% in the networks tried. A full-text search of issues, pull requests and comments found no existing report. To avoid it, call `x.contiguous()` before the model. Round one was not affected: its data loader produces the standard layout, and a test checks that.
+
+*Correction: the first version of this page said no report of the ART silhouette problem existed. Issue 186 is one.*
 
 ## License
 
