@@ -79,7 +79,7 @@ Checked on 2026-12-31 against the current releases and development branches.
 2. `cluster_analysis="relative-size"` crashes with current NumPy. Fixed on ART's main branch, not yet released.
 3. For a PyTorch `Sequential` model it reads the output layer, not the last hidden layer. Reported as [issue 1810](https://github.com/Trusted-AI/adversarial-robustness-toolbox/issues/1810) and closed; the code still selects the layer the same way.
 
-**Opacus 1.6.0.** Per-record gradients for `Conv2d` are wrong, sometimes all zero, when images are in PyTorch's `channels_last` memory layout. There is no warning. In ghost clipping mode, one record's influence went over the limit by up to 1.5% in the networks tried. A full-text search of issues, pull requests and comments found no existing report. To avoid it, call `x.contiguous()` before the model. Round one was not affected: its data loader produces the standard layout, and a test checks that.
+**Opacus 1.6.0.** Per-record gradients for `Conv2d` are wrong, sometimes all zero, when images are in PyTorch's `channels_last` memory layout. There is no warning. In ghost clipping mode, one record's influence went over the limit by up to about 2% in the networks tried. A full-text search of issues, pull requests and comments found no existing report. To avoid it, call `x.contiguous()` before the model. Round one was not affected: its data loader produces the standard layout, and a test checks that.
 
 *Correction: the first version of this page said no report of the ART silhouette problem existed. Issue 186 is one.*
 
