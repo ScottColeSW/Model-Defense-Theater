@@ -3,6 +3,7 @@
 The dataset is scikit-learn's bundled 8x8 handwritten digits (1,797 images), so
 nothing is downloaded and every run fits on a CPU.
 """
+import os
 import random
 
 import numpy as np
@@ -13,6 +14,7 @@ from sklearn.model_selection import train_test_split
 from torch import nn
 
 CLASSES = 10
+DEVICE = os.environ.get("MDT_DEVICE", "cpu")  # cpu or cuda
 
 
 def seed_everything(seed):
@@ -51,7 +53,7 @@ def wrap(net, lr=1e-3):
         model=net, loss=nn.CrossEntropyLoss(),
         optimizer=torch.optim.Adam(net.parameters(), lr=lr),
         input_shape=(1, 8, 8), nb_classes=CLASSES,
-        clip_values=(0.0, 1.0), device_type="cpu")
+        clip_values=(0.0, 1.0), device_type="gpu" if DEVICE == "cuda" else "cpu")
 
 
 def train(x, y, epochs=30, batch_size=64):
