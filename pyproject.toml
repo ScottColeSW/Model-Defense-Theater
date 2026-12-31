@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-defense-theater"
+version = "0.1.0"
+description = "One evasion, one poisoning and one inference attack on a PyTorch model, each scored against a defense"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "torch",
+  "adversarial-robustness-toolbox",
+  "opacus",
+  "scikit-learn",
+  "numpy",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["mdt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
