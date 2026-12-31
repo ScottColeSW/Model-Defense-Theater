@@ -1,0 +1,212 @@
+{
+  "started": "2026-12-31T18:19:14+00:00",
+  "commit": "488444e4f0b02f3e55b94445d819c24b7f9eac35",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "device": "cuda",
+  "python": "3.12.1",
+  "packages": {
+    "torch": "2.16.0+cu132",
+    "adversarial-robustness-toolbox": "1.20.1",
+    "opacus": "1.6.0",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.6.0",
+    "foolbox": "3.3.4"
+  },
+  "experiments": {
+    "stress-evasion": {
+      "summary": {
+        "clean_acc_undefended": {
+          "mean": 0.9733333333333334,
+          "min": 0.9666666666666667,
+          "max": 0.9777777777777777
+        },
+        "art_pgd_acc_undefended": {
+          "mean": 0.1125925925925926,
+          "min": 0.06666666666666667,
+          "max": 0.17222222222222222
+        },
+        "foolbox_pgd_acc_undefended": {
+          "mean": 0.10740740740740742,
+          "min": 0.06666666666666667,
+          "max": 0.16296296296296298
+        },
+        "art_autopgd_ce_acc_undefended": {
+          "mean": 0.10777777777777778,
+          "min": 0.06851851851851852,
+          "max": 0.16296296296296298
+        },
+        "art_autopgd_dlr_acc_undefended": {
+          "mean": 0.11333333333333333,
+          "min": 0.07037037037037037,
+          "max": 0.17407407407407408
+        },
+        "art_square_blackbox_acc_undefended": {
+          "mean": 0.2262962962962963,
+          "min": 0.1962962962962963,
+          "max": 0.2777777777777778
+        },
+        "transfer_acc_undefended": {
+          "mean": 0.6966666666666667,
+          "min": 0.6370370370370371,
+          "max": 0.737037037037037
+        },
+        "worst_case_acc_undefended": {
+          "mean": 0.09333333333333334,
+          "min": 0.05555555555555555,
+          "max": 0.14814814814814814
+        },
+        "clean_acc_defended": {
+          "mean": 0.9885185185185186,
+          "min": 0.987037037037037,
+          "max": 0.9907407407407407
+        },
+        "art_pgd_acc_defended": {
+          "mean": 0.7737037037037038,
+          "min": 0.762962962962963,
+          "max": 0.8018518518518518
+        },
+        "foolbox_pgd_acc_defended": {
+          "mean": 0.7718518518518518,
+          "min": 0.762962962962963,
+          "max": 0.7962962962962963
+        },
+        "art_autopgd_ce_acc_defended": {
+          "mean": 0.7655555555555555,
+          "min": 0.7537037037037037,
+          "max": 0.7888888888888889
+        },
+        "art_autopgd_dlr_acc_defended": {
+          "mean": 0.7803703703703704,
+          "min": 0.7611111111111111,
+          "max": 0.7925925925925926
+        },
+        "art_square_blackbox_acc_defended": {
+          "mean": 0.8066666666666666,
+          "min": 0.7944444444444444,
+          "max": 0.825925925925926
+        },
+        "transfer_acc_defended": {
+          "mean": 0.9003703703703703,
+          "min": 0.8814814814814815,
+          "max": 0.9111111111111111
+        },
+        "worst_case_acc_defended": {
+          "mean": 0.7596296296296297,
+          "min": 0.7444444444444445,
+          "max": 0.7833333333333333
+        }
+      },
+      "per_seed": [
+        {
+          "clean_acc_undefended": 0.9777777777777777,
+          "art_pgd_acc_undefended": 0.1037037037037037,
+          "foolbox_pgd_acc_undefended": 0.09074074074074075,
+          "art_autopgd_ce_acc_undefended": 0.09444444444444444,
+          "art_autopgd_dlr_acc_undefended": 0.09814814814814815,
+          "art_square_blackbox_acc_undefended": 0.2074074074074074,
+          "transfer_acc_undefended": 0.737037037037037,
+          "worst_case_acc_undefended": 0.08333333333333333,
+          "clean_acc_defended": 0.9907407407407407,
+          "art_pgd_acc_defended": 0.8018518518518518,
+          "foolbox_pgd_acc_defended": 0.7962962962962963,
+          "art_autopgd_ce_acc_defended": 0.7888888888888889,
+          "art_autopgd_dlr_acc_defended": 0.7925925925925926,
+          "art_square_blackbox_acc_defended": 0.825925925925926,
+          "transfer_acc_defended": 0.9,
+          "worst_case_acc_defended": 0.7833333333333333
+        },
+        {
+          "clean_acc_undefended": 0.9740740740740741,
+          "art_pgd_acc_undefended": 0.0962962962962963,
+          "foolbox_pgd_acc_undefended": 0.09259259259259259,
+          "art_autopgd_ce_acc_undefended": 0.1,
+          "art_autopgd_dlr_acc_undefended": 0.1,
+          "art_square_blackbox_acc_undefended": 0.2111111111111111,
+          "transfer_acc_undefended": 0.6370370370370371,
+          "worst_case_acc_undefended": 0.08518518518518518,
+          "clean_acc_defended": 0.987037037037037,
+          "art_pgd_acc_defended": 0.7648148148148148,
+          "foolbox_pgd_acc_defended": 0.7666666666666667,
+          "art_autopgd_ce_acc_defended": 0.7592592592592593,
+          "art_autopgd_dlr_acc_defended": 0.7814814814814814,
+          "art_square_blackbox_acc_defended": 0.8055555555555556,
+          "transfer_acc_defended": 0.9018518518518519,
+          "worst_case_acc_defended": 0.7574074074074074
+        },
+        {
+          "clean_acc_undefended": 0.975925925925926,
+          "art_pgd_acc_undefended": 0.17222222222222222,
+          "foolbox_pgd_acc_undefended": 0.16296296296296298,
+          "art_autopgd_ce_acc_undefended": 0.16296296296296298,
+          "art_autopgd_dlr_acc_undefended": 0.17407407407407408,
+          "art_square_blackbox_acc_undefended": 0.2777777777777778,
+          "transfer_acc_undefended": 0.6851851851851852,
+          "worst_case_acc_undefended": 0.14814814814814814,
+          "clean_acc_defended": 0.987037037037037,
+          "art_pgd_acc_defended": 0.7703703703703704,
+          "foolbox_pgd_acc_defended": 0.7666666666666667,
+          "art_autopgd_ce_acc_defended": 0.7611111111111111,
+          "art_autopgd_dlr_acc_defended": 0.7851851851851852,
+          "art_square_blackbox_acc_defended": 0.8018518518518518,
+          "transfer_acc_defended": 0.8814814814814815,
+          "worst_case_acc_defended": 0.7574074074074074
+        },
+        {
+          "clean_acc_undefended": 0.9722222222222222,
+          "art_pgd_acc_undefended": 0.06666666666666667,
+          "foolbox_pgd_acc_undefended": 0.06666666666666667,
+          "art_autopgd_ce_acc_undefended": 0.06851851851851852,
+          "art_autopgd_dlr_acc_undefended": 0.07037037037037037,
+          "art_square_blackbox_acc_undefended": 0.1962962962962963,
+          "transfer_acc_undefended": 0.6981481481481482,
+          "worst_case_acc_undefended": 0.05555555555555555,
+          "clean_acc_defended": 0.9888888888888889,
+          "art_pgd_acc_defended": 0.762962962962963,
+          "foolbox_pgd_acc_defended": 0.762962962962963,
+          "art_autopgd_ce_acc_defended": 0.7537037037037037,
+          "art_autopgd_dlr_acc_defended": 0.7611111111111111,
+          "art_square_blackbox_acc_defended": 0.7944444444444444,
+          "transfer_acc_defended": 0.9111111111111111,
+          "worst_case_acc_defended": 0.7444444444444445
+        },
+        {
+          "clean_acc_undefended": 0.9666666666666667,
+          "art_pgd_acc_undefended": 0.12407407407407407,
+          "foolbox_pgd_acc_undefended": 0.12407407407407407,
+          "art_autopgd_ce_acc_undefended": 0.11296296296296296,
+          "art_autopgd_dlr_acc_undefended": 0.12407407407407407,
+          "art_square_blackbox_acc_undefended": 0.2388888888888889,
+          "transfer_acc_undefended": 0.725925925925926,
+          "worst_case_acc_undefended": 0.09444444444444444,
+          "clean_acc_defended": 0.9888888888888889,
+          "art_pgd_acc_defended": 0.7685185185185185,
+          "foolbox_pgd_acc_defended": 0.7666666666666667,
+          "art_autopgd_ce_acc_defended": 0.7648148148148148,
+          "art_autopgd_dlr_acc_defended": 0.7814814814814814,
+          "art_square_blackbox_acc_defended": 0.8055555555555556,
+          "transfer_acc_defended": 0.9074074074074074,
+          "worst_case_acc_defended": 0.7555555555555555
+        }
+      ]
+    }
+  },
+  "gpu": {
+    "max_c": 72,
+    "resume_c": 60,
+    "soft_c": 66,
+    "peak_c": 58,
+    "pauses": 0,
+    "paused_s": 0.0,
+    "eased": 0,
+    "eased_s": 0.0,
+    "settled_s": 0.0,
+    "settle_c": 60,
+    "available": true
+  }
+}
